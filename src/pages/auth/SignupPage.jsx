@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { signUp } from "../../services/authService";
+import '../../styles/auth.css'
 
 function Signup() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     username: "",
-    password: "",
-    passwordConf: "",
+    email: "",
+    password: ""
   });
   const [ submitting, setSubmitting ] = useState(false)
 
@@ -23,8 +24,9 @@ function Signup() {
 
   async function handleSubmit(event){
     event.preventDefault();
+    setError('')
+    setSubmitting(true)
     try {
-      setSubmitting(true)
       await signUp(formData);
       navigate('/sign-in')
     } catch (err) {
@@ -38,49 +40,57 @@ function Signup() {
   };
 
   return (
-    <main>
-      <h1>Sign Up</h1>
-      <p className="error">{error}</p>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="username">Username:</label>
+    <div className='auth-page'>
+      <form className='card auth-card' onSubmit={handleSubmit}>
+        <h1>Create account</h1>
+        <p className='auth-subtitle'>Plan it. Prioritize it. Get it done.</p>
+
+        {error && <div className="form-error">{error}</div>}
+
+        <div className='form-group'>
+          <label htmlFor='username'>Username</label>
           <input
-            type="text"
-            id="username"
-            value={username}
-            name="username"
+            id='username'
+            name='username'
+            value={formData.username}
             onChange={handleChange}
             required
           />
         </div>
-        <div>
-          <label htmlFor="password">Password:</label>
+
+        <div className='form-group'>
+          <label htmlFor='email'>Email</label>
           <input
-            type="password"
-            id="password"
-            value={password}
-            name="password"
+            id='email'
+            name='email'
+            value={formData.email}
             onChange={handleChange}
             required
           />
         </div>
-        <div>
-          <label htmlFor="confirm">Confirm Password:</label>
+
+        <div className='form-group'>
+          <label htmlFor='password'>Password</label>
           <input
-            type="password"
-            id="confirm"
-            value={passwordConf}
-            name="passwordConf"
+            id='password'
+            name='password'
+            type='password'
+            minLength={6}
+            value={formData.password}
             onChange={handleChange}
             required
           />
         </div>
-        <div>
-          <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
-          <button onClick={() => navigate("/")}>Cancel</button>
-        </div>
+
+        <button className='btn-primary' type='submit' disabled={submitting}>
+          {submitting ? 'Creating account...' : 'Sign up'}
+        </button>
+
+        <p className='auth-switch'>
+          Already have an account? <Link to='/sign-in'>Log in</Link>
+        </p>
       </form>
-    </main>
+    </div>
   );
 }
 export default Signup;
