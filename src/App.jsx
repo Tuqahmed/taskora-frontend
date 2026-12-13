@@ -1,9 +1,10 @@
 import { Route, Routes } from "react-router";
-import SignupPage from "./pages/auth/SignupPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./components/Layout";
 import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
+import SignupPage from "./pages/auth/SignupPage";
 import Dashboard from "./pages/Dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -11,7 +12,19 @@ function App() {
       <Route path="/" element={<Homepage />} />
       <Route path="/sign-in" element={<SignInPage />} />
       <Route path="/sign-up" element={<SignupPage />} />
-      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout/>
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/dashboard" element={<Dashboard />}/>
+        <Route path="/tasks" element={<h1>Tasks</h1>}/>
+        <Route path="/board" element={<h1>Board</h1>}/>
+        <Route path="/categories" element={<h1>Categories</h1>}/>
+      </Route>
     </Routes>
   );
 }

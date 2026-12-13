@@ -5,14 +5,7 @@ function Dashboard({  }) {
   return (
     <div style={{padding: 40}}>
       <div className="card">
-        <h1>Hi, {user.username}!</h1>
-        <button
-          className="btn-primary"
-          style={{width: 'auto', padding: '10px 24px', marginTop: 16}}
-          onClick={logout}
-        >
-          Log out
-        </button>
+        <h3>Dashboard coming soon</h3>
       </div>
     </div>
   )
