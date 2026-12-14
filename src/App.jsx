@@ -5,6 +5,7 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import SignupPage from "./pages/auth/SignupPage";
 import Dashboard from "./pages/Dashboard";
+import Tasks from './pages/Tasks'
 
 function App() {
   return (
@@ -21,7 +22,7 @@ function App() {
         }
       >
         <Route path="/dashboard" element={<Dashboard />}/>
-        <Route path="/tasks" element={<h1>Tasks</h1>}/>
+        <Route path="/tasks" element={<Tasks/>}/>
         <Route path="/board" element={<h1>Board</h1>}/>
         <Route path="/categories" element={<h1>Categories</h1>}/>
       </Route>

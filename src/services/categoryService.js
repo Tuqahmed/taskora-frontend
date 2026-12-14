@@ -1,7 +1,7 @@
 import api from './api'
 
 export async function getCategories() {
-    const response = await api.get('/categories')
+    const response = await api.get('/api/categories')
     return response.data
 }
 

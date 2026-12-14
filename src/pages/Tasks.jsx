@@ -1,0 +1,115 @@
+import { useEffect, useState } from "react"
+import { Link } from "react-router"
+import { Plus, Search } from "lucide-react"
+import { getTasks, updateTask } from "../services/taskService"
+import { getCategories } from "../services/categoryService"
+import TaskList from "../components/TaskList"
+import '../styles/tasks.css'
+
+function Tasks() {
+    const [tasks, setTasks] = useState([])
+    const [categories, setCategories] = useState([])
+    const [search, setSearch] = useState('')
+    const [filters, setFilters] = useState({
+        status: '',
+        priority: '',
+        category: ''
+    })
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        getCategories().then(setCategories).catch(()=>{})
+    },[])
+
+    async function fetchTasks() {
+        try{
+            const params = {}
+            if(search.trim()) params.search = search.trim()
+            if(filters.status) params.status = filters.status
+            if(filters.priority) params.priority = filters.priority
+            if(filters.category) params.category = filters.category
+
+            const data = await getTasks(params)
+
+            setTasks(data)
+            setError('')
+        }catch(err){
+            setError(err.response?.data?.message || 'could not load')
+        }finally{
+            setLoading(false)
+        }
+    }
+
+    useEffect(()=>{
+        const timer = setTimeout(()=>{
+            fetchTasks()
+        }, 300)
+        return()=> clearTimeout(timer)
+    },[search, filters])
+
+    function handleFilterChange(event){
+        setFilters({ ...filters, [event.target.name]: event.target.value });
+    }
+
+    async function handleStatusChange(id, status){
+        try{
+            const updated = await updateTask(id, {status})
+            setTasks(tasks.map((task)=> (task._id === id ? updated : task)));
+        } catch(err){
+            setError(err.response?.data?.message || 'could not update')
+        }
+    }
+
+  return (
+    <div>
+        <div className="page-header">
+            <h2>Your tasks</h2>
+            <Link to='/tasks/new' className="btn-add">
+                <Plus size={18}/> Add task
+            </Link>
+        </div>
+
+        <div className="toolbar">
+            <div className="search-box">
+                <Search size={18}/>
+                <input
+                    placeholder="Search tasks..."
+                    value={search}
+                    onChange={(event)=>setSearch(event.target.value)}
+                />
+            </div>
+
+            <select name="status" value={filters.status} onChange={handleFilterChange}>
+                <option value=''>All statuses</option>
+                <option value='pending'>Pending</option>
+                <option value='in-progress'>In progress</option>
+                <option value='completed'>Completed</option>
+            </select>
+
+            <select name="priority" value={filters.priority} onChange={handleFilterChange}>
+                <option value=''>All priorities</option>
+                <option value='low'>Low</option>
+                <option value='medium'>Medium</option>
+                <option value='high'>High</option>
+                <option value='urgent'>Urgent</option>
+            </select>
+
+            <select name="category" value={filters.category} onChange={handleFilterChange}>
+                <option value=''>All categories</option>
+                {categories.map((category) => (
+                    <option key={category._id} value={category._id}>{category.name}</option>
+                ))}
+            </select>
+        </div>
+
+        {loading ? (
+            <p>Loading...</p>
+        ) : (
+            <TaskList tasks={tasks} onStatusChange={handleStatusChange}/>
+        )}
+    </div>
+  )
+}
+
+export default Tasks
