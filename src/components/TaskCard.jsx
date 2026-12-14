@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+import { Pencil, Trash2 } from "lucide-react";
 import PriorityBadge from "./PriorityBadge";
 
 const statuses = [
@@ -6,7 +8,7 @@ const statuses = [
     {value: 'completed', label: 'Completed'},
 ]
 
-function TaskCard({task, onStatusChange}){
+function TaskCard({task, onStatusChange, onDelete}){
     const isOverDue = task.dueDate && task.status !== 'completed' && new Date(task.dueDate) < new Date()
 
     return(
@@ -51,6 +53,19 @@ function TaskCard({task, onStatusChange}){
                     </option>
                 ))}
             </select>
+
+            <div className="task-actions">
+                <Link to={`/tasks/${task._id}/edit`} className="icon-btn" title="Edit">
+                    <Pencil size={16}/>
+                </Link>
+                <button
+                    className="icon-btn danger"
+                    title="Delete"
+                    onClick={()=>onDelete(task._id)}
+                >
+                    <Trash2 size={16}/>
+                </button>
+            </div>
         </div>
     )
 }

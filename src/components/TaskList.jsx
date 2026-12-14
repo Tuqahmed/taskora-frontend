@@ -1,6 +1,6 @@
 import TaskCard from "./TaskCard"
 
-function TaskList({tasks, onStatusChange}) {
+function TaskList({tasks, onStatusChange, onDelete}) {
     if(tasks.length === 0){
         return(
             <div className="card empty-state">
@@ -17,6 +17,7 @@ function TaskList({tasks, onStatusChange}) {
                 key={task._id}
                 task={task}
                 onStatusChange={onStatusChange}
+                onDelete={onDelete}
             />
         ))}
     </div>

@@ -6,6 +6,7 @@ import SignInPage from "./pages/auth/SigninPage";
 import SignupPage from "./pages/auth/SignupPage";
 import Dashboard from "./pages/Dashboard";
 import Tasks from './pages/Tasks'
+import TaskFormPage from "./pages/TaskFormPage";
 
 function App() {
   return (
@@ -23,6 +24,8 @@ function App() {
       >
         <Route path="/dashboard" element={<Dashboard />}/>
         <Route path="/tasks" element={<Tasks/>}/>
+        <Route path="/tasks/new" element={<TaskFormPage/>}/>
+        <Route path="/tasks/:taskId/edit" element={<TaskFormPage/>}/>
         <Route path="/board" element={<h1>Board</h1>}/>
         <Route path="/categories" element={<h1>Categories</h1>}/>
       </Route>

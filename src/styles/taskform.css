@@ -1,0 +1,57 @@
+.task-form{
+    max-width: 640px;
+}
+
+.task-form .form-group input,
+.task-form .form-group select,
+.task-form .form-group textarea{
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    outline: none;
+    width: 100%;
+}
+
+.task-form .form-group textarea{
+    resize: vertical;
+}
+
+.task-form .form-group input:focus,
+.task-form .form-group select:focus,
+.task-form .form-group textarea:focus{
+    border-color: var(--plum);
+}
+
+.form-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.form-actions .btn-primary{
+    width: auto;
+    padding: 12px 28px;
+}
+
+.btn-secondary{
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.btn-secondary:hover{
+    background: var(--rose-soft);
+    color: var(--plum);
+}

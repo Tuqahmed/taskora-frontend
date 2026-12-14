@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import { Plus, Search } from "lucide-react"
-import { getTasks, updateTask } from "../services/taskService"
+import { getTasks, updateTask, deleteTask } from "../services/taskService"
 import { getCategories } from "../services/categoryService"
 import TaskList from "../components/TaskList"
 import '../styles/tasks.css'
@@ -61,6 +61,16 @@ function Tasks() {
         }
     }
 
+    async function handleDelete(id) {
+        if(!window.confirm("Delete this task?")) return
+        try{
+            await deleteTask(id)
+            setTasks(tasks.filter((task)=>task._id !== id))
+        }catch(err){
+            setError(err.response?.data?.message || 'could not delete')
+        }
+    }
+
   return (
     <div>
         <div className="page-header">
@@ -106,7 +116,7 @@ function Tasks() {
         {loading ? (
             <p>Loading...</p>
         ) : (
-            <TaskList tasks={tasks} onStatusChange={handleStatusChange}/>
+            <TaskList tasks={tasks} onStatusChange={handleStatusChange} onDelete={handleDelete}/>
         )}
     </div>
   )
