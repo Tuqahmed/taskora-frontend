@@ -40,3 +40,32 @@ button {
     box-shadow: var(--shadow);
     padding: 24px;
 }
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-low {
+    background: var(--low-bg);
+    color: var(--low);
+}
+
+.badge-medium {
+    background: var(--medium-bg);
+    color: var(--medium);
+}
+
+.badge-high {
+    background: var(--high-bg);
+    color: var(--high);
+}
+
+.badge-urgent {
+    background: var(--urgent-bg);
+    color: var(--urgent);
+}

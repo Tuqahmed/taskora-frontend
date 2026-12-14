@@ -1,0 +1,142 @@
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 22px;
+}
+
+.stat-card p{
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.stat-card h2 {
+    font-size: 3rem;
+    margin-top: 8px;
+    line-height: 1;
+}
+
+.stat-main {
+    background: linear-gradient(135deg, var(--plum), var(--plum-dark));
+    color: white;
+}
+
+.stat-main p{
+    color: rgba(255,255,255,0.7);
+}
+
+.dashboard-row{
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 16px;
+}
+
+.progress-card{
+    text-align: center;
+}
+
+.progress-card h3, .upcoming-card h3{
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.ring{
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 16px;
+}
+
+.ring svg{
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring circle{
+    fill: none;
+    stroke-width: 12;
+}
+
+.ring-bg{
+    stroke: var(--cream-dark);
+}
+
+.ring-fill{
+    stroke: var(--plum);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s ease;
+}
+
+.ring-label{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-label strong{
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+}
+
+.ring-label span{
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.overdue-note{
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.upcoming-list{
+    list-style: none;
+}
+
+.upcoming-list li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.upcoming-list li:last-child{
+    border-bottom: none;
+}
+
+.upcoming-title{
+    font-weight: 600;
+}
+
+.upcoming-meta{
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.empty-text{
+    color: var(--muted);
+}
