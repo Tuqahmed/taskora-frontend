@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { getTaskStats } from "../services/taskService"
 import PriorityBadge from "../components/PriorityBadge"
+import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/dashboard.css'
 
 const radius = 54
@@ -11,10 +12,15 @@ function Dashboard({  }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  const {current} = useWorkspace()
+  const workspaceId = current?._id
+
   async function loadStats() {
+    setLoading(true)
     try{
-      const data = await getTaskStats()
+      const data = await getTaskStats(workspaceId)
       setStats(data)
+      setError('')
     } catch(err){
             setError(err.response?.data?.message || 'Could not load')
     } finally{
@@ -24,7 +30,7 @@ function Dashboard({  }) {
 
   useEffect(() => {
     loadStats()
-  }, [])
+  }, [workspaceId])
 
   if(loading) return <p>Loading...</p>
   if(error) return <div className="form-error">{error}</div>

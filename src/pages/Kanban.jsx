@@ -4,6 +4,7 @@ import { Plus } from "lucide-react"
 import { getTasks, updateTask } from "../services/taskService"
 import KanbanBoard from "../components/KanbanBoard"
 import ViewToggle from "../components/ViewToggle"
+import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/kanban.css'
 
 function Kanban() {
@@ -11,9 +12,14 @@ function Kanban() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
 
+    const {current} = useWorkspace()
+    const workspaceId = current?._id
+
     async function loadTasks() {
+        setLoading(true)
         try{
-            setTasks(await getTasks())
+            setTasks(await getTasks({workspace: workspaceId}))
+            setError('')
         }catch(err){
             setError(err.response?.data?.message || 'Could not load')
         }finally{
@@ -23,7 +29,7 @@ function Kanban() {
 
     useEffect(()=>{
         loadTasks()
-    },[])
+    },[workspaceId])
 
     async function handleStatusChange(id, status){
         const previous = tasks

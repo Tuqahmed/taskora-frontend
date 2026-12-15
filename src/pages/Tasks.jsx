@@ -5,6 +5,7 @@ import { getTasks, updateTask, deleteTask } from "../services/taskService"
 import { getCategories } from "../services/categoryService"
 import TaskList from "../components/TaskList"
 import ViewToggle from "../components/ViewToggle"
+import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/kanban.css'
 import '../styles/tasks.css'
 
@@ -20,9 +21,12 @@ function Tasks() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
 
+    const {current} = useWorkspace()
+    const workspaceId = current?._id
+
     useEffect(() => {
-        getCategories().then(setCategories).catch(()=>{})
-    },[])
+        setFilters((filter)=> ({...filter, category:''}))
+    },[workspaceId])
 
     async function fetchTasks() {
         try{
@@ -31,6 +35,7 @@ function Tasks() {
             if(filters.status) params.status = filters.status
             if(filters.priority) params.priority = filters.priority
             if(filters.category) params.category = filters.category
+            if(workspaceId) params.workspace = workspaceId
 
             const data = await getTasks(params)
 
@@ -48,7 +53,7 @@ function Tasks() {
             fetchTasks()
         }, 300)
         return()=> clearTimeout(timer)
-    },[search, filters])
+    },[search, filters, workspaceId])
 
     function handleFilterChange(event){
         setFilters({ ...filters, [event.target.name]: event.target.value });
@@ -110,12 +115,14 @@ function Tasks() {
                 <option value='urgent'>Urgent</option>
             </select>
 
-            <select name="category" value={filters.category} onChange={handleFilterChange}>
-                <option value=''>All categories</option>
-                {categories.map((category) => (
-                    <option key={category._id} value={category._id}>{category.name}</option>
-                ))}
-            </select>
+            {!current && (
+                <select name="category" value={filters.category} onChange={handleFilterChange}>
+                    <option value=''>All categories</option>
+                    {categories.map((category) => (
+                        <option key={category._id} value={category._id}>{category.name}</option>
+                    ))}
+                </select>
+            )}
         </div>
 
         {loading ? (

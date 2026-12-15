@@ -1,7 +1,7 @@
 import { useState } from "react";
 import '../styles/taskform.css'
 
-function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel}) {
+function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel, showCategory = true}) {
     const [form, setForm] = useState(initialValues)
     const [error, setError] = useState('')
     const [submitting, setSubmitting] = useState(false)
@@ -94,20 +94,22 @@ function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel}) 
                 />
             </div>
 
-            <div className="form-group">
-                <label htmlFor="category">Category</label>
-                <select
-                    id="category"
-                    name="category"
-                    value={form.category}
-                    onChange={handleChange}
-                >
-                    <option value="">No category</option>
-                    {categories.map((category) => (
-                        <option key={category._id} value={category._id}>{category.name}</option>
-                    ))}
-                </select>
-            </div>
+            {showCategory && (
+                <div className="form-group">
+                    <label htmlFor="category">Category</label>
+                    <select
+                        id="category"
+                        name="category"
+                        value={form.category}
+                        onChange={handleChange}
+                    >
+                        <option value="">No category</option>
+                        {categories.map((category) => (
+                            <option key={category._id} value={category._id}>{category.name}</option>
+                        ))}
+                    </select>
+                </div>
+            )}
         </div>
 
         <div className="form-actions">
