@@ -5,8 +5,10 @@ export async function getTasks(params) {
     return response.data
 }
 
-export async function getTaskStats() {
-    const response = await api.get('/api/tasks/stats')
+export async function getTaskStats(workspaceId) {
+    const response = await api.get('/api/tasks/stats', {
+        params: {workspace: workspaceId || undefined}
+    })
     return response.data
 }
 
