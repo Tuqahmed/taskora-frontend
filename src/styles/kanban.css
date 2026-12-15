@@ -1,0 +1,126 @@
+.header-left{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.view-toggle{
+    display: inline-flex;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 4px;
+}
+
+.view-tab{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.view-tab.active{
+    background: var(--plum);
+    color: white;
+}
+
+.board{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.board-column{
+    background: rgba(255,255,255,0.5);
+    border: 2px dashed transparent;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    min-height: 300px;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.board-column.drag-over{
+    background: var(--rose-soft);
+    border-color: var(--rose);
+}
+
+.board-column-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.board-column-header h3{
+    font-size: 1.2rem;
+}
+
+.count-pill{
+    background: var(--plum);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    display: grid;
+    place-items: center;
+    padding: 0 8px;
+}
+
+.board-cards{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.board-empty{
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 24px 0;
+}
+
+.board-card{
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    cursor: grab;
+}
+
+.board-card:active{
+    cursor: grabbing;
+    opacity: 0.7;
+}
+
+.board-card-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.board-card-title{
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.board-card-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.board-category{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}

@@ -4,6 +4,8 @@ import { Plus, Search } from "lucide-react"
 import { getTasks, updateTask, deleteTask } from "../services/taskService"
 import { getCategories } from "../services/categoryService"
 import TaskList from "../components/TaskList"
+import ViewToggle from "../components/ViewToggle"
+import '../styles/kanban.css'
 import '../styles/tasks.css'
 
 function Tasks() {
@@ -74,7 +76,10 @@ function Tasks() {
   return (
     <div>
         <div className="page-header">
-            <h2>Your tasks</h2>
+            <div className="header-left">
+                <h2>Your tasks</h2>
+                <ViewToggle/>
+            </div>
             <Link to='/tasks/new' className="btn-add">
                 <Plus size={18}/> Add task
             </Link>

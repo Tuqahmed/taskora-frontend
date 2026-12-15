@@ -1,0 +1,63 @@
+import { useEffect, useState } from "react"
+import { Link } from "react-router"
+import { Plus } from "lucide-react"
+import { getTasks, updateTask } from "../services/taskService"
+import KanbanBoard from "../components/KanbanBoard"
+import ViewToggle from "../components/ViewToggle"
+import '../styles/kanban.css'
+
+function Kanban() {
+    const [tasks, setTasks] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
+    async function loadTasks() {
+        try{
+            setTasks(await getTasks())
+        }catch(err){
+            setError(err.response?.data?.message || 'Could not load')
+        }finally{
+            setLoading(false)
+        }
+    }
+
+    useEffect(()=>{
+        loadTasks()
+    },[])
+
+    async function handleStatusChange(id, status){
+        const previous = tasks
+        setTasks(tasks.map((task)=>(task._id === id ? { ...task, status} : task)))
+        try{
+            await updateTask(id, {status})
+            setError('')
+        } catch(err){
+            setTasks(previous)
+            setError(err.response?.data?.message || 'could not move task')
+        }
+    }
+
+  return (
+    <div>
+        <div className="page-header">
+            <div className="header-left">
+                <h2>Board</h2>
+                <ViewToggle/>
+            </div>
+            <Link to='/tasks/new' className="btn-add">
+                <Plus size={18}/> Add task
+            </Link>
+        </div>
+
+        {error && <div className="form-error">{error}</div>}
+
+        {loading ? (
+            <p>Loading...</p>
+        ) : (
+            <KanbanBoard tasks={tasks} onStatusChange={handleStatusChange}/>
+        )}
+    </div>
+  )
+}
+
+export default Kanban
