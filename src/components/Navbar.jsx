@@ -1,4 +1,5 @@
 import { useAuth } from '../context/AuthContext'
+import WorkspaceSwitcher from './WorkspaceSwitcher'
 
 function Navbar() {
   const {user} = useAuth()
@@ -16,7 +17,10 @@ function Navbar() {
         <h2>Hi, {user.username}</h2>
       </div>
 
-      <div className='avatar'>{user.username[0].toUpperCase()}</div>
+      <div className='navbar-right'>
+        <WorkspaceSwitcher/>
+        <div className='avatar'>{user.username[0].toUpperCase()}</div>
+      </div>
     </header>
   )
 }

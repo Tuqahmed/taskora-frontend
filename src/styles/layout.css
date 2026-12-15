@@ -104,3 +104,56 @@
     place-items: center;
     font-weight: 600;
 }
+
+.navbar-right{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.workspace-switcher{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.workspace-switcher select,
+.workspace-switcher input{
+    padding: 10px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    outline: none;
+    max-width: 200px;
+}
+
+.workspace-switcher select:focus,
+.workspace-switcher input:focus{
+    border-color: var(--plum);
+}
+
+.workspace-btn{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--plum);
+    color: white;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.workspace-btn:hover{
+    background: var(--plum-dark);
+}
+
+.workspace-btn.ghost{
+    background: var(--cream-dark);
+    color: var(--plum);
+}
+
+.workspace-error{
+    color: var(--urgent);
+    font-size: 0.8rem;
+}
