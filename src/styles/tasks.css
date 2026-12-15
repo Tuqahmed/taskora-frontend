@@ -151,3 +151,16 @@
     background: var(--urgent-bg);
     color: var(--urgent);
 }
+
+.mini-avatar{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--rose);
+    color: var(--plum-dark);
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}

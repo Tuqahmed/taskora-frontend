@@ -21,7 +21,18 @@ function TaskCard({task, onStatusChange, onDelete}){
             </div>
 
             <div className="task-category">
-                {task.category ? (
+                {task.workspace ? (
+                    task.assignedTo ? (
+                        <>
+                            <span className="mini-avatar">
+                                {task.assignedTo.username[0].toUpperCase()}
+                            </span>
+                            {task.assignedTo.username}
+                        </>
+                    ) : (
+                        <span className="muted">Unassigned</span>
+                    )
+                ) : task.category ? (
                     <>
                         <span className="dot" style={{background: task.category.color}}/>
                         {task.category.name}

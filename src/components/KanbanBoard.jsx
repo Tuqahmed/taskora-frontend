@@ -81,7 +81,18 @@ function KanbanBoard({tasks, onStatusChange}) {
                                 <p className="board-card-title">{task.title}</p>
 
                                 <div className="board-card-footer">
-                                    {task.category ? (
+                                    {task.workspace ? (
+                                        task.assignedTo ? (
+                                            <span className="board-category">
+                                                <span className="mini-avatar">
+                                                    {task.assignedTo.username[0].toUpperCase()}
+                                                </span>
+                                                {task.assignedTo.username}
+                                            </span>
+                                        ) : (
+                                            <span>Unassigned</span>
+                                        )
+                                    ) : task.category ? (
                                         <span className="board-category">
                                             <span
                                                 className="dot"
