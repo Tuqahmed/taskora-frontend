@@ -37,7 +37,7 @@ export function WorkspaceProvider({children}){
 
     async function createWorkspace(name) {
         const workspace = await createWorkspaceRequest(name)
-        setWorkspaces([workspace, ...workspaces])
+        await refresh()
         selectWorkspace(workspace._id)
         return workspace
     }

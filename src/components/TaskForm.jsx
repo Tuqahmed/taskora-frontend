@@ -1,7 +1,7 @@
 import { useState } from "react";
 import '../styles/taskform.css'
 
-function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel, showCategory = true}) {
+function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel, showCategory = true, members = [], showAssignee = false}) {
     const [form, setForm] = useState(initialValues)
     const [error, setError] = useState('')
     const [submitting, setSubmitting] = useState(false)
@@ -19,7 +19,8 @@ function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel, s
                 ...form,
                 title: form.title.trim(),
                 dueDate: form.dueDate || null,
-                category: form.category || null
+                category: form.category || null,
+                assignedTo: form.assignedTo || null
             })
         } catch (err) {
             setError(err.response.data.message)
@@ -106,6 +107,23 @@ function TaskForm({initialValues, categories, onSubmit, onCancel, submitLabel, s
                         <option value="">No category</option>
                         {categories.map((category) => (
                             <option key={category._id} value={category._id}>{category.name}</option>
+                        ))}
+                    </select>
+                </div>
+            )}
+
+            {showAssignee && (
+                <div className="form-group">
+                    <label htmlFor="assignedTo">Assign to</label>
+                    <select
+                        id="assignedTo"
+                        name="assignedTo"
+                        value={form.assignedTo}
+                        onChange={handleChange}
+                    >
+                        <option value="">Uassigned</option>
+                        {members.map((member) => (
+                            <option key={member.user._id} value={member.user._id}>{member.user.username}</option>
                         ))}
                     </select>
                 </div>

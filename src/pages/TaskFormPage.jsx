@@ -11,14 +11,17 @@ const empty_form = {
     priority: 'medium',
     status: 'pending',
     dueDate: '',
-    category: ''
+    category: '',
+    assignedTo: ''
 }
 
 function TaskFormPage() {
     const {taskId} = useParams()
     console.log(useParams())
     const navigate = useNavigate()
-    const {current} = useWorkspace()
+    const {current, workspaces} = useWorkspace()
+    const [taskWorkspaceId, setTaskWorkspaceId] = useState(current?._id || null)
+    const taskWorkspace = workspaces.find((workspace)=> workspace._id === taskWorkspaceId)
     const [teamTask, setTeamTask] = useState(Boolean(current))
     const isEdit = Boolean(taskId)
     const [categories, setCategories] = useState([])
@@ -37,9 +40,10 @@ function TaskFormPage() {
                     priority: task.priority,
                     status: task.status,
                     dueDate: task.dueDate ? task.dueDate.slice(0,10) : '',
-                    category: task.category?._id || ''
+                    category: task.category?._id || '',
+                    assignedTo: task.assignedTo?._id || ''
                 })
-                setTeamTask(Boolean(task.workspace))
+                setTaskWorkspaceId(task.workspace || null)
             }
         } catch(err){
             setError(err.response?.data?.message || 'could not load')
@@ -70,7 +74,9 @@ function TaskFormPage() {
         <TaskForm
             initialValues={initialValues}
             categories={categories}
-            showCategory={!teamTask}
+            members={taskWorkspace?.members || []}
+            showCategory={!taskWorkspaceId}
+            showAssignee={Boolean(taskWorkspace)}
             onSubmit={handleSubmit}
             onCancel={()=>navigate('/tasks')}
             submitLabel={isEdit ? 'save changes' : 'Create task'}
