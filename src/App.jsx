@@ -9,6 +9,7 @@ import Tasks from './pages/Tasks'
 import TaskFormPage from "./pages/TaskFormPage";
 import Kanban from "./pages/Kanban";
 import Categories from "./pages/Categories";
+import Members from "./pages/Members";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
         <Route path="/tasks/:taskId/edit" element={<TaskFormPage/>}/>
         <Route path="/board" element={<Kanban/>}/>
         <Route path="/categories" element={<Categories/>}/>
+        <Route path="/members" element={<Members/>}/>
       </Route>
     </Routes>
   );

@@ -1,0 +1,103 @@
+.invite-form{
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.invite-form .form-group{
+    flex: 1;
+    min-width: 220px;
+    margin-bottom: 0;
+}
+
+.invite-form input,
+.rename-form input{
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: white;
+    outline: none;
+    width: 100%;
+}
+
+.invite-form input:focus,
+.rename-form input:focus{
+    border-color: var(--plum);
+}
+
+.invite-form .btn-primary,
+.rename-form .btn-primary{
+    width: auto;
+    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-notice{
+    background: var(--low-bg);
+    color: var(--low);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.member-row{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.member-row:last-child{
+    border-bottom: none;
+}
+
+.mini-avatar.big{
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+}
+
+.member-info{
+    flex: 1;
+    min-width: 0;
+}
+
+.member-name{
+    font-weight: 600;
+}
+
+.member-email{
+    color: var(--muted);
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.role-pill{
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--cream-dark);
+    color: var(--muted);
+    text-transform: capitalize;
+}
+
+.role-pill.owner{
+    background: var(--plum);
+    color: white;
+}
+
+.leave-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+}
