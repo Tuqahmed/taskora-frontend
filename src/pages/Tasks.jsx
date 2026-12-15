@@ -16,7 +16,8 @@ function Tasks() {
     const [filters, setFilters] = useState({
         status: '',
         priority: '',
-        category: ''
+        category: '',
+        assignedTo: ''
     })
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
@@ -25,7 +26,7 @@ function Tasks() {
     const workspaceId = current?._id
 
     useEffect(() => {
-        setFilters((filter)=> ({...filter, category:''}))
+        setFilters((filter)=> ({...filter, category:'', assignedTo: ''}))
     },[workspaceId])
 
     async function fetchTasks() {
@@ -36,6 +37,7 @@ function Tasks() {
             if(filters.priority) params.priority = filters.priority
             if(filters.category) params.category = filters.category
             if(workspaceId) params.workspace = workspaceId
+            if(workspaceId && filters.assignedTo) params.assignedTo = filters.assignedTo
 
             const data = await getTasks(params)
 
@@ -121,6 +123,17 @@ function Tasks() {
                     {categories.map((category) => (
                         <option key={category._id} value={category._id}>{category.name}</option>
                     ))}
+                </select>
+            )}
+
+            {current && (
+                <select
+                    name="assignedTo"
+                    value={filters.assignedTo}
+                    onChange={handleFilterChange}
+                >
+                    <option value=''>Everyone's tasks</option>
+                    <option value='me'>Assigned to me</option>
                 </select>
             )}
         </div>
