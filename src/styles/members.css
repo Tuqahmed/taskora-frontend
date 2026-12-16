@@ -101,3 +101,51 @@
     gap: 6px;
     padding: 8px 16px;
 }
+
+.settings-card{
+    margin-top: 20px;
+}
+
+.settings-card h3{
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+.rename-form{
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.rename-form .form-group{
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+.danger-zone{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-danger{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--urgent-bg);
+    color: var(--urgent);
+    font-weight: 600;
+}
+
+.btn-danger:hover{
+    background: var(--urgent);
+    color: white;
+}

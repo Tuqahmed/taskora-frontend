@@ -1,8 +1,8 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { UserPlus, Trash2, LogOut } from "lucide-react"
 import { useAuth } from "../context/AuthContext"
 import { useWorkspace } from "../context/WorkspaceContext"
-import { addMember, removeMember } from "../services/workspaceService"
+import { addMember, removeMember, updateWorkspace, deleteWorkspace } from "../services/workspaceService"
 import '../styles/members.css'
 
 function Members() {
@@ -12,6 +12,11 @@ function Members() {
     const [inviting, setInviting] = useState(false)
     const [error, setError] = useState('')
     const [notice, setNotice] = useState('')
+    const [name, setName] = useState('')
+
+    useEffect(()=>{
+        setName(current?.name || '')
+    },[current?._id])
 
     if(!current){
         return(
@@ -59,6 +64,30 @@ function Members() {
             await refresh()
         }catch(err){
             setError(err.response?.data?.message || 'could not leave member')
+        }
+    }
+
+    async function handleRename(event) {
+        event.preventDefault()
+        setError('')
+        setNotice('')
+        try{
+            await updateWorkspace(current._id, name)
+            await refresh()
+            setNotice('Workspace renamed')
+        }catch(err){
+            setError(err.response?.data?.message || 'could not rename')
+        }
+    }
+
+    async function handleDelete() {
+        if(!window.confirm(`Delete ${current.name}?`)) return
+        try{
+            await deleteWorkspace(current._id)
+            selectWorkspace(null)
+            await refresh()
+        }catch(err){
+            setError(err.response?.data?.message || 'could not delete workspace')
         }
     }
 
@@ -135,6 +164,35 @@ function Members() {
                 )
             })}
         </div>
+
+        {isOwner && (
+            <div className="card settings-card">
+                <h3>Workspace settings</h3>
+
+                <form className="rename-form" onSubmit={handleRename}>
+                    <div className="form-group">
+                        <label htmlFor="ws-name">Name</label>
+                        <input
+                            id="ws-name"
+                            value={name}
+                            onChange={(event)=> setName(event.target.value)}
+                            required
+                        />
+                    </div>
+                    <button className="btn-primary" type="submit">Rename</button>
+                </form>
+
+                <div className="danger-zone">
+                    <div>
+                        <p className="member-name">Delete workspace</p>
+                        <p className="member-email">Removes the workspace and all its tasks for everyone.</p>
+                    </div>
+                    <button className="btn-danger" onClick={handleDelete}>
+                        <Trash2 size={16}/> Delete
+                    </button>
+                </div>
+            </div>
+        )}
     </div>
   )
 }
