@@ -5,6 +5,9 @@ import { BrowserRouter } from "react-router";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import './styles/global.css'
 
+import { getTheme } from "./services/useTheme.js";
+document.documentElement.setAttribute('data-theme', getTheme())
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>

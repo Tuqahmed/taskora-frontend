@@ -1,8 +1,11 @@
 import { useAuth } from '../context/AuthContext'
 import WorkspaceSwitcher from './WorkspaceSwitcher'
+import { Moon, Sun } from 'lucide-react'
+import useTheme from '../services/useTheme'
 
 function Navbar() {
   const {user} = useAuth()
+  const {theme, toggleTheme} = useTheme()
 
   return (
     <header className='navbar'>
@@ -18,6 +21,13 @@ function Navbar() {
       </div>
 
       <div className='navbar-right'>
+        <button
+          className='theme-btn'
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}
+        </button>
         <WorkspaceSwitcher/>
         <div className='avatar'>{user.username[0].toUpperCase()}</div>
       </div>
