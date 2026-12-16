@@ -27,4 +27,39 @@
 
     --font-heading: "Fraunces", serif;
     --font-body: "Inter", sans-serif;
+
+    --surface: #ffffff;
+    --sidebar: rgba(255,255,255,0.7);
+    --column: rgba(255,255,255,0.5);
+}
+
+[data-theme='dark']{
+    color-scheme: dark;
+
+    --cream: #1b1220;
+    --cream-dark: #2d2036;
+    --card: rgba(46,32,54,0.85);
+    --surface: #2d2036;
+    --sidebar: rgba(33,22,40,0.9);
+    --column: rgba(255,255,255,0.04);
+
+    --plum: #a15a8c;
+    --plum-dark: #7e4570;
+    --rose: #d9a6a0;
+    --rose-soft: #3a2535;
+
+    --text: #f1e8ef;
+    --muted: #b19fae;
+    --border: rgba(255,255,255, 0.1);
+
+    --low: #8fc79a;
+    --low-bg: #243a2a;
+    --medium: #8fb2e0;
+    --medium-bg: #22324a;
+    --high: #f0a76a;
+    --high-bg: #4a3220;
+    --urgent: #f08a8a;
+    --urgent-bg: #4a2323;
+
+    --shadow: 0 8px 30px rgba(0,0,0,0.35);
 }

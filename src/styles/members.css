@@ -17,7 +17,7 @@
     padding: 12px 14px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    background: white;
+    background: var(--surface);
     outline: none;
     width: 100%;
 }

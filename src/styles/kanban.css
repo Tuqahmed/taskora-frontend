@@ -6,7 +6,7 @@
 
 .view-toggle{
     display: inline-flex;
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-pill);
     padding: 4px;
@@ -36,7 +36,7 @@
 }
 
 .board-column{
-    background: rgba(255,255,255,0.5);
+    background: var(--column);
     border: 2px dashed transparent;
     border-radius: var(--radius-lg);
     padding: 16px;
@@ -87,7 +87,7 @@
 }
 
 .board-card{
-    background: white;
+    background: var(--surface);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow);
     padding: 14px;
