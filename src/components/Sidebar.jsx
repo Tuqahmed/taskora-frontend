@@ -1,14 +1,14 @@
 import { NavLink } from "react-router";
-import { LayoutDashboard, ListChecks, Columns3, Tag, LogOut, icons } from 'lucide-react'
+import { LayoutDashboard, ListChecks, Columns3, Tag, LogOut, CalendarDays, Users } from 'lucide-react'
 import { useAuth } from "../context/AuthContext";
 import { logout } from "../services/authService";
-import { Users } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
 
 const links = [
     {to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard},
     {to: '/tasks', label: 'Tasks', icon: ListChecks},
     {to: '/board', label: 'Board', icon: Columns3},
+    {to: '/calendar', label: 'Calendar', icon: CalendarDays},
     {to: '/categories', label: 'Categories', icon: Tag}
 ]
 

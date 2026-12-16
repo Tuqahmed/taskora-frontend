@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { List, Columns3 } from "lucide-react";
+import { List, Columns3, CalendarDays } from "lucide-react";
 
 function ViewToggle() {
   return (
@@ -15,6 +15,12 @@ function ViewToggle() {
             className={({isActive})=>(isActive ? 'view-tab active' : 'view-tab')}
         >
             <Columns3 size={16}/> Board
+        </NavLink>
+        <NavLink
+            to='/calendar'
+            className={({isActive})=>(isActive ? 'view-tab active' : 'view-tab')}
+        >
+            <CalendarDays size={16}/> Calendar
         </NavLink>
     </div>
   )

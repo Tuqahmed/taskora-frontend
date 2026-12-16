@@ -10,6 +10,7 @@ import TaskFormPage from "./pages/TaskFormPage";
 import Kanban from "./pages/Kanban";
 import Categories from "./pages/Categories";
 import Members from "./pages/Members";
+import Calendar from "./pages/Calendar";
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
         <Route path="/board" element={<Kanban/>}/>
         <Route path="/categories" element={<Categories/>}/>
         <Route path="/members" element={<Members/>}/>
+        <Route path="/calendar" element={<Calendar/>}/>
       </Route>
     </Routes>
   );

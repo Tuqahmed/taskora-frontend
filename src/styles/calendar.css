@@ -1,0 +1,121 @@
+.cal-toolbar{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.cal-title{
+    font-size: 1.4rem;
+    min-width: 190px;
+    text-align: center;
+}
+
+.cal-nav-btn{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--plum);
+    display: grid;
+    place-items: center;
+}
+
+.cal-nav-btn:hover{
+    background: var(--rose-soft);
+}
+
+.cal-today-btn{
+    margin-left: auto;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--plum);
+    font-weight: 600;
+}
+
+.cal-today-btn:hover{
+    background: var(--rose-soft);
+}
+
+.cal-grid{
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.cal-weekday{
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 0;
+}
+
+.cal-cell{
+    background: var(--card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+    min-height: 110px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cal-cell.empty{
+    background: transparent;
+    box-shadow: none;
+}
+
+.cal-cell.today{
+    outline: 2px solid var(--plum);
+}
+
+.cal-day{
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.cal-cell.today .cal-day{
+    color: var(--plum);
+}
+
+.cal-chip{
+    display: block;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chip-low{
+    background: var(--low-bg);
+    color: var(--low);
+}
+
+.chip-medium{
+    background: var(--medium-bg);
+    color: var(--medium);
+}
+
+.chip-high{
+    background: var(--high-bg);
+    color: var(--high);
+}
+
+.chip-urgent{
+    background: var(--urgent-bg);
+    color: var(--urgent);
+}
+
+.cal-chip.done{
+    text-decoration: line-through;
+    opacity: 0.55;
+}
