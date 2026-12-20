@@ -8,16 +8,16 @@
     --rose-soft: #f3deda;
 
     --text: #2b1a27;
-    --muted: #8a7886;
+    --muted: #6f5c6b;
     --border: rgba(91,42,78, 0.1);
 
-    --low: #4f7a55;
+    --low: #3f6a46;
     --low-bg: #ddebdd;
-    --medium: #4a6a94;
+    --medium: #3d5c87;
     --medium-bg: #dce6f2;
-    --high: #b8692f;
+    --high: #9a5322;
     --high-bg: #f8dfc8;
-    --urgent: #b03a3a;
+    --urgent: #9c2f2f;
     --urgent-bg: #f6d3d3;
 
     --radius-lg: 22px;
