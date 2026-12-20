@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext"
 import { useWorkspace } from "../context/WorkspaceContext"
 import { addMember, removeMember, updateWorkspace, deleteWorkspace } from "../services/workspaceService"
 import '../styles/members.css'
+import toast from "react-hot-toast"
 
 function Members() {
     const {user} = useAuth()
@@ -11,7 +12,6 @@ function Members() {
     const [email, setEmail] = useState('')
     const [inviting, setInviting] = useState(false)
     const [error, setError] = useState('')
-    const [notice, setNotice] = useState('')
     const [name, setName] = useState('')
 
     useEffect(()=>{
@@ -30,15 +30,14 @@ function Members() {
     async function handleInvite(event) {
         event.preventDefault()
         setError('')
-        setNotice('')
         setInviting(true)
         try{
             await addMember(current._id, email)
             await refresh()
-            setNotice(`${email} was added to the workspace`)
+            toast.success(`${email} was added to the workspace`)
             setEmail('')
         }catch(err){
-            setError(err.response?.data?.message || 'could not add member')
+            toast.error(err.response?.data?.message || 'could not add member')
         }finally{
             setInviting(false)
         }
@@ -47,12 +46,12 @@ function Members() {
     async function handleRemove(member) {
         if(!window.confirm(`Remove ${member.user.username} from ${current.name}?`)) return
         setError('')
-        setNotice('')
         try{
             await removeMember(current._id, member.user._id)
             await refresh()
+            toast.success('Member removed')
         }catch(err){
-            setError(err.response?.data?.message || 'could not remove member')
+            toast.error(err.response?.data?.message || 'could not remove member')
         }
     }
 
@@ -62,21 +61,21 @@ function Members() {
             await removeMember(current._id, user._id)
             selectWorkspace(null)
             await refresh()
+            toast.success('You left the workspace')
         }catch(err){
-            setError(err.response?.data?.message || 'could not leave member')
+            toast.error(err.response?.data?.message || 'could not leave member')
         }
     }
 
     async function handleRename(event) {
         event.preventDefault()
         setError('')
-        setNotice('')
         try{
             await updateWorkspace(current._id, name)
             await refresh()
-            setNotice('Workspace renamed')
+            toast.success('Workspace renamed')
         }catch(err){
-            setError(err.response?.data?.message || 'could not rename')
+            toast.error(err.response?.data?.message || 'could not rename')
         }
     }
 
@@ -86,8 +85,9 @@ function Members() {
             await deleteWorkspace(current._id)
             selectWorkspace(null)
             await refresh()
+            toast.success('Workspace deleted')
         }catch(err){
-            setError(err.response?.data?.message || 'could not delete workspace')
+            toast.error(err.response?.data?.message || 'could not delete workspace')
         }
     }
 
@@ -102,7 +102,6 @@ function Members() {
         </div>
 
         {error && <div className="form-error">{error}</div>}
-        {notice && <div className="form-notice">{notice}</div>}
 
         {isOwner && (
             <form className="card invite-form" onSubmit={handleInvite}>
@@ -148,7 +147,7 @@ function Members() {
                         {isOwner && member.role !== 'owner' && (
                             <button
                                 className="icon-btn danger"
-                                title="Remove"
+                                aria-label="Remove"
                                 onClick={()=> handleRemove(member)}
                             >
                                 <Trash2 size={16}/>

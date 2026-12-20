@@ -61,7 +61,7 @@ function Dashboard({  }) {
       <div className="dashboard-row">
         <div className="card progress-card">
           <h3>Productivity</h3>
-          <div className="ring">
+          <div className="ring" role="img">
             <svg viewBox="0 0 140 140">
               <circle
                 className="ring-bg"

@@ -49,12 +49,14 @@ function TaskCard({task, onStatusChange, onDelete}){
                         day: 'numeric'
                     })
                     : 'no date'}
+                {isOverDue && <span className="sr-only"> (overdue)</span>}
             </div>
 
             <PriorityBadge priority={task.priority}/>
 
             <select
                 className="status-select"
+                aria-label={`Status of ${task.title}`}
                 value={task.status}
                 onChange={(event) => onStatusChange(task._id, event.target.value)}
             >
@@ -66,12 +68,12 @@ function TaskCard({task, onStatusChange, onDelete}){
             </select>
 
             <div className="task-actions">
-                <Link to={`/tasks/${task._id}/edit`} className="icon-btn" title="Edit">
+                <Link to={`/tasks/${task._id}/edit`} className="icon-btn" aria-label={`Edit ${task.title}`}>
                     <Pencil size={16}/>
                 </Link>
                 <button
                     className="icon-btn danger"
-                    title="Delete"
+                    aria-label={`Delete ${task.title}`}
                     onClick={()=>onDelete(task._id)}
                 >
                     <Trash2 size={16}/>

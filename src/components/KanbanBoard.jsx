@@ -72,7 +72,7 @@ function KanbanBoard({tasks, onStatusChange}) {
                                     <Link
                                         to={`/tasks/${task._id}/edit`}
                                         className="icon-btn"
-                                        title="Edit"
+                                        aria-label="Edit"
                                     >
                                         <Pencil size={14}/>
                                     </Link>

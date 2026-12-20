@@ -12,12 +12,12 @@ function CategoryCard({category, onEdit, onDelete}) {
         </div>
 
         <div className="task-actions">
-            <button className="icon-btn" title="Edit" onClick={()=> onEdit(category)}>
+            <button className="icon-btn" aria-label="Edit" onClick={()=> onEdit(category)}>
                 <Pencil size={16}/>
             </button>
             <button
                 className="icon-btn danger"
-                title="Delete"
+                aria-label="Delete"
                 onClick={()=> onDelete(category._id)}
             >
                 <Trash2 size={16}/>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus, Check, X } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
+import toast from "react-hot-toast";
 
 function WorkspaceSwitcher() {
     const {workspaces, current, selectWorkspace, createWorkspace} = useWorkspace()
@@ -13,6 +14,7 @@ function WorkspaceSwitcher() {
         setError('')
         try{
             await createWorkspace(name)
+            toast.success('Workspace created')
             setName('')
             setCreating(false)
         }catch(err){
@@ -36,13 +38,13 @@ function WorkspaceSwitcher() {
                     onChange={(event)=> setName(event.target.value)}
                     required
                 />
-                <button className="workspace-btn" type="submit" title="Create">
+                <button className="workspace-btn" type="submit" aria-label="Create">
                     <Check size={16}/>
                 </button>
                 <button
                     className="workspace-btn ghost"
                     type="button"
-                    title="Cancel"
+                    aria-label="Cancel"
                     onClick={cancel}
                 >
                     <X size={16}/>
@@ -65,7 +67,7 @@ function WorkspaceSwitcher() {
         </select>
         <button
             className="workspace-btn"
-            title="New workspace"
+            aria-label="New workspace"
             onClick={()=> setCreating(true)}
         >
             <Plus size={16}/>

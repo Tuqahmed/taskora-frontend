@@ -24,7 +24,7 @@ function Navbar() {
         <button
           className='theme-btn'
           onClick={toggleTheme}
-          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           {theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}
         </button>

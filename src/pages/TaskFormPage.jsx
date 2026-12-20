@@ -4,6 +4,7 @@ import { createTask, getTask, updateTask } from "../services/taskService"
 import { getCategories } from "../services/categoryService"
 import TaskForm from "../components/TaskForm"
 import { useWorkspace } from "../context/WorkspaceContext"
+import toast from "react-hot-toast"
 
 const empty_form = {
     title: '',
@@ -57,8 +58,10 @@ function TaskFormPage() {
     async function handleSubmit(data){
         if(isEdit){
             await updateTask(taskId, data)
+            toast.success('Task updated')
         } else{
             await createTask({...data, workspace: current?._id})
+            toast.success('Task created')
         }
         navigate('/tasks')
     }

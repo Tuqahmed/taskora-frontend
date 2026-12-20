@@ -6,6 +6,7 @@ import KanbanBoard from "../components/KanbanBoard"
 import ViewToggle from "../components/ViewToggle"
 import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/kanban.css'
+import toast from "react-hot-toast"
 
 function Kanban() {
     const [tasks, setTasks] = useState([])
@@ -37,9 +38,10 @@ function Kanban() {
         try{
             await updateTask(id, {status})
             setError('')
+            toast.success('Task moved')
         } catch(err){
             setTasks(previous)
-            setError(err.response?.data?.message || 'could not move task')
+            toast.error(err.response?.data?.message || 'could not move task')
         }
     }
 

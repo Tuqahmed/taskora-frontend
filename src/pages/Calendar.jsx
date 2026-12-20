@@ -83,7 +83,7 @@ function Calendar() {
         <div className="cal-toolbar">
             <button
                 className="cal-nav-btn"
-                title="Previous month"
+                aria-label="Previous month"
                 onClick={()=>changeMonth(-1)}
             >
                 <ChevronLeft size={18}/>
@@ -91,7 +91,7 @@ function Calendar() {
             <h3 className="cal-title">{title}</h3>
             <button
                 className="cal-nav-btn"
-                title="Next month"
+                aria-label="Next month"
                 onClick={()=>changeMonth(1)}
             >
                 <ChevronRight size={18}/>

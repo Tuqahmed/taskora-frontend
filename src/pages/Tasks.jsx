@@ -8,6 +8,7 @@ import ViewToggle from "../components/ViewToggle"
 import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/kanban.css'
 import '../styles/tasks.css'
+import toast from "react-hot-toast"
 
 function Tasks() {
     const [tasks, setTasks] = useState([])
@@ -65,8 +66,9 @@ function Tasks() {
         try{
             const updated = await updateTask(id, {status})
             setTasks(tasks.map((task)=> (task._id === id ? updated : task)));
+            toast.success('Status updated')
         } catch(err){
-            setError(err.response?.data?.message || 'could not update')
+            toast.error(err.response?.data?.message || 'could not update')
         }
     }
 
@@ -75,8 +77,9 @@ function Tasks() {
         try{
             await deleteTask(id)
             setTasks(tasks.filter((task)=>task._id !== id))
+            toast.success('Task deleted')
         }catch(err){
-            setError(err.response?.data?.message || 'could not delete')
+            toast.error(err.response?.data?.message || 'could not delete')
         }
     }
 

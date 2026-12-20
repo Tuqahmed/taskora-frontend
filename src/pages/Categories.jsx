@@ -7,6 +7,7 @@ import {
 } from "../services/categoryService"
 import CategoryCard from "../components/CategoryCard"
 import '../styles/categories.css'
+import toast from "react-hot-toast"
 
 const default_color ='#d9a6a0'
 
@@ -45,13 +46,15 @@ function Categories() {
             if(editingId){
                 const updated = await updateCategory(editingId, {name, color})
                 setCategories(categories.map((category)=>(category._id === editingId ? updated : category)))
+                toast.success('Category updated')
             }else{
                 const created = await createCategory({name, color})
                 setCategories([created, ...categories])
+                toast.success('Category created')
             }
             resetForm()
         }catch(err){
-            setError(err.response?.data?.message || 'Could not save')
+            toast.error(err.response?.data?.message || 'Could not save')
         }
     }
 
@@ -68,8 +71,9 @@ function Categories() {
             await deleteCategory(id)
             setCategories(categories.filter((category)=> category._id !== id))
             if(editingId === id) resetForm()
+            toast.success('Category deleted')
         }catch(err){
-            setError(err.response?.data?.message || 'Could not delete')
+            toast.error(err.response?.data?.message || 'Could not delete')
         }
     }
 
