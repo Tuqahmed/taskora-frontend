@@ -5,6 +5,7 @@ import { getTasks } from "../services/taskService";
 import { useWorkspace } from "../context/WorkspaceContext";
 import ViewToggle from "../components/ViewToggle";
 import '../styles/calendar.css'
+import { CalendarSkeleton } from "../components/Skeletons";
 
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const pad = (n)=> String(n).padStart(2, '0')
@@ -102,7 +103,7 @@ function Calendar() {
         </div>
 
         {loading ? (
-            <p>Loading...</p>
+            <CalendarSkeleton/>
         ) : (
             <div className="cal-grid">
                 {weekdays.map((day)=> (

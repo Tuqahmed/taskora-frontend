@@ -7,6 +7,7 @@ import ViewToggle from "../components/ViewToggle"
 import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/kanban.css'
 import toast from "react-hot-toast"
+import { BoardSkeleton } from "../components/Skeletons"
 
 function Kanban() {
     const [tasks, setTasks] = useState([])
@@ -60,7 +61,7 @@ function Kanban() {
         {error && <div className="form-error">{error}</div>}
 
         {loading ? (
-            <p>Loading...</p>
+            <BoardSkeleton/>
         ) : (
             <KanbanBoard tasks={tasks} onStatusChange={handleStatusChange}/>
         )}

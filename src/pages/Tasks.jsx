@@ -9,6 +9,7 @@ import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/kanban.css'
 import '../styles/tasks.css'
 import toast from "react-hot-toast"
+import { TaskListSkeleton } from "../components/Skeletons"
 
 function Tasks() {
     const [tasks, setTasks] = useState([])
@@ -142,7 +143,7 @@ function Tasks() {
         </div>
 
         {loading ? (
-            <p>Loading...</p>
+            <TaskListSkeleton/>
         ) : (
             <TaskList tasks={tasks} onStatusChange={handleStatusChange} onDelete={handleDelete}/>
         )}

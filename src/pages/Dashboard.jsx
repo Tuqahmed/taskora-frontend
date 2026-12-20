@@ -3,6 +3,7 @@ import { getTaskStats } from "../services/taskService"
 import PriorityBadge from "../components/PriorityBadge"
 import { useWorkspace } from "../context/WorkspaceContext"
 import '../styles/dashboard.css'
+import { DashboardSkeleton } from "../components/Skeletons"
 
 const radius = 54
 const circumference = 2 * Math.PI * radius
@@ -32,7 +33,7 @@ function Dashboard({  }) {
     loadStats()
   }, [workspaceId])
 
-  if(loading) return <p>Loading...</p>
+  if(loading) return <DashboardSkeleton/>
   if(error) return <div className="form-error">{error}</div>
 
   const offset = circumference - (stats.completionRate / 100) * circumference

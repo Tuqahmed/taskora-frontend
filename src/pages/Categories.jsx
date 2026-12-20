@@ -8,6 +8,7 @@ import {
 import CategoryCard from "../components/CategoryCard"
 import '../styles/categories.css'
 import toast from "react-hot-toast"
+import { CategoriesSkeleton } from "../components/Skeletons"
 
 const default_color ='#d9a6a0'
 
@@ -123,7 +124,7 @@ function Categories() {
         </form>
 
         {loading ? (
-            <p>Loading...</p>
+            <CategoriesSkeleton/>
         ) : categories.length === 0 ? (
             <div className="card empty-state">
                 <h3>No categories yet</h3>
