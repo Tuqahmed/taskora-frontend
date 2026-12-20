@@ -55,3 +55,14 @@
     background: var(--rose-soft);
     color: var(--plum);
 }
+
+@media (max-width: 600px){
+    .form-row{
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-actions .btn-primary{
+        flex: 1;
+    }
+}

@@ -164,3 +164,37 @@
     font-weight: 600;
     flex-shrink: 0;
 }
+
+@media (max-width: 900px){
+    .task-card{
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .task-main, .task-actions{
+        grid-column: 1 / -1;
+    }
+
+    .status-select{
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px){
+    .page-header{
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-left{
+        flex-wrap: wrap;
+    }
+
+    .search-box{
+        flex: 1 1 100%;
+    }
+
+    .toolbar select{
+        flex: 1 1 140px;
+    }
+}
