@@ -49,7 +49,7 @@
 
 .category-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 16px;
 }
 
@@ -82,4 +82,18 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+@media (max-width: 600px){
+    .category-form .form-group:first-child{
+        min-width: 100%;
+    }
+
+    .category-form-actions{
+        width: 100%;
+    }
+
+    .category-form-actions .btn-primary{
+        flex: 1;
+    }
 }

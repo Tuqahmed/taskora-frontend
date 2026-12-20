@@ -149,3 +149,15 @@
     background: var(--urgent);
     color: white;
 }
+
+@media (max-width: 600px){
+    .invite-form .btn-primary,
+    .rename-form .btn-primary{
+        width: 100%;
+        justify-content: center;
+    }
+
+    .danger-zone{
+        flex-wrap: wrap;
+    }
+}
