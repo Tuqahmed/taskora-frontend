@@ -84,10 +84,14 @@ function Dashboard({  }) {
             </div>
           </div>
           <p className="overdue-note">
-            {stats.overdue === 0
-              ? 'Nothing overdue. Nice!'
-              : `${stats.overdue === 1 ? 'task' : 'tasks'}`
-            }
+            {stats.overdue === 0 ? (
+               'Nothing overdue. Nice!'
+            ) : (
+              <>
+                <strong>{stats.overdue}</strong> overdue{" "}
+                {stats.overdue === 1 ? 'task' : 'tasks'}
+              </>
+            )}
           </p>
         </div>
 
