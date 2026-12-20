@@ -22,7 +22,7 @@ function Sidebar(){
     return(
         <aside className="sidebar">
             <div className="sidebar-logo">
-                <span className="logo-mark">T</span>
+                <img src="/taskora.png" alt="Taskora logo" className="logo-img"/>
                 <span className="logo-text">Taskora</span>
             </div>
 
