@@ -110,3 +110,138 @@ button {
         background-position: -200% 0;
     }
 }
+
+@keyframes fade-up {
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-content > * {
+    animation: fade-up 0.35s ease backwards;
+}
+
+.task-list > *,
+.category-grid > *,
+.stat-grid > *,
+.board-cards > *,
+.upcoming-list > * {
+    animation: fade-up 0.35s ease backwards;
+}
+
+.task-list > :nth-child(2),
+.category-grid > :nth-child(2),
+.stat-grid > :nth-child(2),
+.board-cards > :nth-child(2),
+.upcoming-list > :nth-child(2){
+    animation-delay: 0.05s;
+}
+
+.task-list > :nth-child(3),
+.category-grid > :nth-child(3),
+.stat-grid > :nth-child(3),
+.board-cards > :nth-child(3),
+.upcoming-list > :nth-child(3){
+    animation-delay: 0.1s;
+}
+
+.task-list > :nth-child(4),
+.category-grid > :nth-child(4),
+.stat-grid > :nth-child(4),
+.board-cards > :nth-child(4),
+.upcoming-list > :nth-child(4){
+    animation-delay: 0.15s;
+}
+
+.task-list > :nth-child(n+5),
+.category-grid > :nth-child(n+5),
+.stat-grid > :nth-child(n+5),
+.board-cards > :nth-child(n+5),
+.upcoming-list > :nth-child(n+5){
+    animation-delay: 0.2s;
+}
+
+.task-card,
+.stat-card,
+.category-card,
+.board-card{
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover,
+.stat-card:hover,
+.category-card:hover,
+.board-card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px rgba(91, 42, 78, 0.14);
+}
+
+.btn-primary,
+.btn-add,
+.btn-outline,
+.btn-secondary,
+.btn-danger,
+.icon-btn,
+.cal-nav-btn,
+.cal-today-btn,
+.workspace-btn,
+.theme-btn{
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2 ease;
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-add:hover,
+.btn-outline:hover,
+.btn-secondary:hover,
+.btn-danger:hover,
+.icon-btn:hover,
+.cal-nav-btn:hover,
+.cal-today-btn:hover,
+.workspace-btn:hover,
+.theme-btn:hover{
+    transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-add:active,
+.btn-outline:active,
+.btn-secondary:active,
+.btn-danger:active,
+.icon-btn:active,
+.cal-nav-btn:active,
+.cal-today-btn:active,
+.workspace-btn:active,
+.theme-btn:active{
+    transform: scale(0.96);
+}
+
+.nav-link,
+.view-tab{
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-add svg,
+.workspace-btn svg,
+.theme-btn svg{
+    transition: transform 0.3s ease;
+}
+
+.btn-add:hover svg,
+.workspace-btn:hover svg{
+    transform: rotate(90deg);
+}
+
+.theme-btn:hover svg{
+    transform: rotate(25deg);
+}
+
+input,
+select,
+textarea{
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}

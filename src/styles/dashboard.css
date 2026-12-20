@@ -73,7 +73,7 @@
 .ring-fill{
     stroke: var(--plum);
     stroke-linecap: round;
-    transition: stroke-dashoffset 0.6s ease;
+    transition: stroke-dashoffset 0.9s ease-out;
 }
 
 .ring-label{

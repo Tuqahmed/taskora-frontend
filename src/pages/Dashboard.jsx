@@ -12,11 +12,13 @@ function Dashboard({  }) {
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [ringReady, setRingReady] = useState(false)
 
   const {current} = useWorkspace()
   const workspaceId = current?._id
 
   async function loadStats() {
+    setRingReady(false)
     setLoading(true)
     try{
       const data = await getTaskStats(workspaceId)
@@ -32,11 +34,17 @@ function Dashboard({  }) {
   useEffect(() => {
     loadStats()
   }, [workspaceId])
+  useEffect(() => {
+    if(!stats) return
+    const frame = requestAnimationFrame(()=> setRingReady(true))
+    return ()=> cancelAnimationFrame(frame)
+  }, [stats])
 
   if(loading) return <DashboardSkeleton/>
   if(error) return <div className="form-error">{error}</div>
 
-  const offset = circumference - (stats.completionRate / 100) * circumference
+  const target = circumference - (stats.completionRate / 100) * circumference
+  const offset = ringReady ? target : circumference
 
   return (
     <div className="dashboard">
