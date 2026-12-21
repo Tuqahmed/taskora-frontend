@@ -3,13 +3,16 @@
 ## Overview
 
 Taskora is a task management web application that helps individuals and small teams organize their responsibilities, manage priorities, and track their productivity in one place.
-Users can create tasks, organize them into categories, set priorities and due dates, and follow their progress on a dashboard. Tasks can be viewed as a list, a drag-and-drop Kanban board, or a monthly calendar. Users can also create team workspaces, invite members, assign tasks, and share a board.
+
+Users can create tasks, organize them into categories, set priorities and due dates, and follow their progress on a dashboard and an insights page. Tasks can be viewed as a paginated list, a drag-and-drop Kanban board, or a monthly calendar, and each task has its own details page. Users can also create team workspaces, invite members, assign tasks, and share a board.
+
+The interface follows a modern, minimal visual direction with a cream, plum, and dusty rose palette, rounded cards, color-coded priorites, smooth animations, a dark mode, and a layout that adapts from phones to desktops.
 
 ## Live Application
 
 - **Frontend:** Deployed frontend
 - **Backend API:** Deployed Backend
-- **Backend Repository:** Backend Github Repository
+- **Backend Repository:** [Github](https://github.com/Tuqahmed/taskora-backend/)
 
 ## Screenshots
 
@@ -30,6 +33,7 @@ Users can create tasks, organize them into categories, set priorities and due da
 - React Router
 - Axios
 - Lucide React
+- React Hot Toast
 - Google Fonts
 - CSS
 
@@ -47,11 +51,24 @@ Users can create tasks, organize them into categories, set priorities and due da
 - Overdue task count
 - Upcoming deadlines for the next seven days
 
+### Insights
+- Status chart showing completed, in-progress, and pending tasks
+- Priority chart
+- Tasks by category in personal mode, or by member in a team workspace
+- Tasks completed per week over the last eight weeks
+
 ### Task Management
 - Create, view, edit, and delete tasks
 - Titles, descriptions, and due dates
-- Update a task's status directly from the list
+- Update a task's status directly from the list, the board, or the details page
 - Overdue dates highlighted in red
+
+### Task Details
+- A full page for each task with its description, badges, and due date
+- Hints such as "Due tomorrow" or "Overdue by 3 days"
+- Category, or workspace and assignee for team tasks
+- Who created the task and who completed it, with dates
+- Edit, delete, and quick status change
 
 ### Task Priorities
 - Four levels: low, medium, high, and urgent
@@ -63,7 +80,7 @@ Users can create tasks, organize them into categories, set priorities and due da
 - Assign a category to personal tasks
 
 ### Task Views
-- **List view:** organized task rows with inline status changes
+- **List view:** organized task rows with inline status changes and pagination
 - **Kanban board:** drag tasks between Pending, In progress, and Completed
 - **Calendar view:** a monthly calendar that places tasks on their due dates
 
@@ -71,6 +88,7 @@ Users can create tasks, organize them into categories, set priorities and due da
 - Search tasks by title
 - Filter by status, priority, and category
 - Combine search and filters together
+- Paging returns to the first page whenever the results change
 
 ### Team Workspaces
 - Create workspaces and switch between Personal and team views
@@ -84,9 +102,14 @@ Users can create tasks, organize them into categories, set priorities and due da
 - See each task's assignee on the list and the board
 - Filter to show only tasks assigned to you
 
-### Appearance
+### Feedback and Loading States
+- Toast notifications for created, updated, moved, and deleted items, and for errors
+- Skeleton loaders that match the layout of each page while data loads
+
+### Appearance and Responsiveness
 - Dark mode that remembers your choice
-- Cream, plum, and dusty rose design with rounded cards
+- Responsive layout: icon sidebar on tablets and a bottom navigation bar on phones
+- Entrance animations, hover effects, and an animated ring and charts
 
 
 ## Project Structure
@@ -96,8 +119,8 @@ If you have different structure than this then add or remove from it
 ```text
 frontend/
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   ├── icons.svg
+│   └── taskora.png
 ├── src/
 │   ├── assets/
 │   │   ├── hero.png
@@ -107,9 +130,11 @@ frontend/
 │   │   ├── KanbanBoard.jsx
 │   │   ├── Layout.jsx
 │   │   ├── Navbar.jsx
+│   │   ├── Pagination.jsx
 │   │   ├── PriorityBadge.jsx
 │   │   ├── ProtectedRoute.jsx
 │   │   ├── Sidebar.jsx
+│   │   ├── Skeletons.jsx
 │   │   ├── TaskCard.jsx
 │   │   ├── TaskForm.jsx
 │   │   ├── TaskList.jsx
@@ -126,8 +151,10 @@ frontend/
 │   │   ├── Categories.jsx
 │   │   ├── Dashboard.jsx
 │   │   ├── Homepage.jsx
+│   │   ├── Insights.jsx
 │   │   ├── Kanban.jsx
 │   │   ├── Members.jsx
+│   │   ├── TaskDetails.jsx
 │   │   ├── TaskFormPage.jsx
 │   │   └── Tasks.jsx
 │   ├── services/
@@ -142,7 +169,9 @@ frontend/
 │   │   ├── calendar.css
 │   │   ├── categories.css
 │   │   ├── dashboard.css
+│   │   ├── details.css
 │   │   ├── global.css
+│   │   ├── insights.css
 │   │   ├── kanban.css
 │   │   ├── layout.css
 │   │   ├── members.css
@@ -159,6 +188,14 @@ frontend/
 ├── README.md
 └── vite.config.js
 ```
+
+## Folder Responsibilities
+
+- **components/**: reusable pieces of the interface, such as the sidebar, task cards, pagination, skeleton loaders, and the Kanban board.
+- **pages/**: one component per screen, connected to a route.
+- **context/**: shared app-wide state: the logged-in user and the selected workspace.
+- **services/**: all communication with the backend.
+- **styles/**: CSS files.
 
 ## Getting Started
 
@@ -214,8 +251,10 @@ http://localhost:5173
 | `/sign-in`            | User login                           | Public    |
 | `/sign-up`            | User registration                    | Public    |
 | `/dashboard`          | Dashboard for the selected workspace | Logged in |
+| `/insights`           | Charts for the selected workspace    | Logged in |
 | `/tasks`              | List view with search and filters    | Logged in |
 | `/tasks/new`          | Create a task                        | Logged in |
+| `/tasks/:taskId`      | Task details                         | Logged in |
 | `/tasks/:taskId/edit` | Edit a task                          | Logged in |
 | `/board`              | Kanban board                         | Logged in |
 | `/calendar`           | Monthly calendar                     | Logged in |
@@ -248,15 +287,16 @@ http://localhost:5173
 
 ## Future Enhancements
 
-- Task details page
 - Profile page
 - Subtasks
 - Recurring tasks
 - Notifications and reminders
-- Productivity insights with charts
-- Export tasks to CSV
+- Task comments and @mentions
+- File attachments
 - Activity feed for team workspaces
+- Excel, PDF, and CSV export
 - Pending workspace invitations with accept and decline
+- Online and offline member status
 
 
 ## Credits
