@@ -14,6 +14,7 @@ import Calendar from "./pages/Calendar";
 import {Toaster} from 'react-hot-toast';
 import { CheckCircle2, XCircle } from "lucide-react";
 import TaskDetails from "./pages/TaskDetails";
+import Insights from "./pages/Insights";
 
 function App() {
   return (
@@ -68,6 +69,7 @@ function App() {
           <Route path="/members" element={<Members/>}/>
           <Route path="/calendar" element={<Calendar/>}/>
           <Route path="/tasks/:taskId" element={<TaskDetails/>}/>
+          <Route path="/insights" element={<Insights/>}/>
         </Route>
       </Routes>
     </>

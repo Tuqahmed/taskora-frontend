@@ -1,0 +1,210 @@
+.insights-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 16px;
+}
+
+.chart-card h3{
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+
+.chart-sub{
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: -8px 0 16px;
+}
+
+.donut-wrap{
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.donut{
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+}
+
+.donut svg{
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.donut circle{
+    fill: none;
+    stroke-width: 14;
+}
+
+.donut-bg{
+    stroke: var(--cream-dark);
+}
+
+.donut-label{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-label strong{
+    font-family: var(--font-heading);
+    font-size: 2rem;
+}
+
+.donut-label span{
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.legend{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.legend li{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.legend i{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend b{
+    margin-left: auto;
+    padding-left: 16px;
+}
+
+.bar-list{
+    list-style: none;
+}
+
+.bar-list li{
+    display: grid;
+    grid-template-columns: 100px 1fr 32px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.bar-label{
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar-track{
+    height: 12px;
+    background: var(--cream-dark);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.bar-fill{
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transform-origin: left;
+    animation: grow-x 0.6s ease backwards;
+}
+
+.bar-value{
+    text-align: right;
+    font-weight: 600;
+}
+
+.week-chart{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.week-chart li{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.week-count{
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.week-bar-wrap{
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.week-bar{
+    display: block;
+    width: min(34px, 80%);
+    min-height: 4px;
+    background: var(--plum);
+    border-radius: 8px 8px 0 0;
+    transform-origin: bottom;
+    animation: grow-y 0.6s ease backwards;
+}
+
+.week-bar.empty{
+    background: var(--cream-dark);
+}
+
+.week-label{
+    color: var(--muted);
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+@keyframes grow-x {
+    from{
+        transform: scaleX(0);
+    }
+}
+
+@keyframes grow-y {
+    from{
+        transform: scaleY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .insights-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .bar-list li{
+        grid-template-columns: 80px 1fr 28px;
+    }
+
+    .week-chart{
+        gap: 4px;
+    }
+
+    .week-label{
+        font-size: 0.6rem;
+    }
+}
