@@ -198,3 +198,8 @@
         flex: 1 1 140px;
     }
 }
+
+.title-link:hover{
+    color: var(--plum);
+    text-decoration: underline;
+}

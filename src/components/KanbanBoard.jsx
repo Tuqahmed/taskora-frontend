@@ -78,7 +78,11 @@ function KanbanBoard({tasks, onStatusChange}) {
                                     </Link>
                                 </div>
 
-                                <p className="board-card-title">{task.title}</p>
+                                <p className="board-card-title">
+                                    <Link to={`/tasks/${task._id}`} className="title-link">
+                                        {task.title}
+                                    </Link>
+                                </p>
 
                                 <div className="board-card-footer">
                                     {task.workspace ? (

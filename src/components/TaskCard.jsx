@@ -14,7 +14,11 @@ function TaskCard({task, onStatusChange, onDelete}){
     return(
         <div className="task-card">
             <div className="task-main">
-                <p className={task.status === 'completed' ? 'task-title done' : 'task-title'}>{task.title}</p>
+                <p className={task.status === 'completed' ? 'task-title done' : 'task-title'}>
+                    <Link to={`/tasks/${task._id}`} className="title-link">
+                        {task.title}
+                    </Link>
+                </p>
                 {task.description && (
                     <p className="task-desc">{task.description}</p>
                 )}

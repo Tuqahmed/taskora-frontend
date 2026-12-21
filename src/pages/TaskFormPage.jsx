@@ -59,11 +59,12 @@ function TaskFormPage() {
         if(isEdit){
             await updateTask(taskId, data)
             toast.success('Task updated')
+            navigate(`/tasks/${taskId}`)
         } else{
             await createTask({...data, workspace: current?._id})
             toast.success('Task created')
+            navigate('/tasks')
         }
-        navigate('/tasks')
     }
 
     if(error) return <div className="form-error">{error}</div>
@@ -81,7 +82,7 @@ function TaskFormPage() {
             showCategory={!taskWorkspaceId}
             showAssignee={Boolean(taskWorkspace)}
             onSubmit={handleSubmit}
-            onCancel={()=>navigate('/tasks')}
+            onCancel={()=>navigate(-1)}
             submitLabel={isEdit ? 'save changes' : 'Create task'}
         />
     </div>

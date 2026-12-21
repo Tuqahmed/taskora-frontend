@@ -130,7 +130,7 @@ function Calendar() {
                             {dayTasks.map((task)=>(
                                 <Link
                                     key={task._id}
-                                    to={`/tasks/${task._id}/edit`}
+                                    to={`/tasks/${task._id}`}
                                     title={task.title}
                                     className={`cal-chip chip-${task.priority}${task.status === 'completed' ? ' done' : ''}`}
                                 >
