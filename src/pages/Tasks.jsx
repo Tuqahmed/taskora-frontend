@@ -10,6 +10,9 @@ import '../styles/kanban.css'
 import '../styles/tasks.css'
 import toast from "react-hot-toast"
 import { TaskListSkeleton } from "../components/Skeletons"
+import Pagination from "../components/Pagination"
+
+const page_size = 10
 
 function Tasks() {
     const [tasks, setTasks] = useState([])
@@ -23,6 +26,7 @@ function Tasks() {
     })
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const [page, setPage] = useState(1)
 
     const {current} = useWorkspace()
     const workspaceId = current?._id
@@ -82,6 +86,22 @@ function Tasks() {
         }catch(err){
             toast.error(err.response?.data?.message || 'could not delete')
         }
+    }
+
+    useEffect(()=>{
+        setPage(1)
+    },[search, filters, workspaceId])
+
+    const totalPages = Math.max(1, Math.ceil(tasks.length / page_size))
+    const currentPage = Math.min(page, totalPages)
+    const visibleTasks = tasks.slice(
+        (currentPage - 1) * page_size,
+        currentPage * page_size
+    )
+
+    function changePage(newPage){
+        setPage(newPage)
+        window.scrollTo({top: 0, behavior: 'smooth'})
     }
 
   return (
@@ -145,7 +165,16 @@ function Tasks() {
         {loading ? (
             <TaskListSkeleton/>
         ) : (
-            <TaskList tasks={tasks} onStatusChange={handleStatusChange} onDelete={handleDelete}/>
+            <>
+                <TaskList tasks={visibleTasks} onStatusChange={handleStatusChange} onDelete={handleDelete}/>
+                <Pagination
+                    page={currentPage}
+                    totalPages={totalPages}
+                    totalItems={tasks.length}
+                    pageSize={page_size}
+                    onPageChange={changePage}
+                />
+            </>
         )}
     </div>
   )
