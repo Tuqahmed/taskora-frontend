@@ -90,7 +90,7 @@ function TaskDetails() {
     async function handleStatusChange(event){
         try{
             const updated = await updateTask(task._id, {status: event.target.value})
-            setTasks(updated);
+            setTask(updated);
             toast.success('Status updated')
         } catch(err){
             toast.error(err.response?.data?.message || 'could not update')
