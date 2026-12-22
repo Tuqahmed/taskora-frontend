@@ -6,6 +6,7 @@ import { getTask, updateTask, deleteTask } from "../services/taskService"
 import { useWorkspace } from "../context/WorkspaceContext"
 import PriorityBadge from "../components/PriorityBadge"
 import '../styles/details.css'
+import { useAuth } from "../context/AuthContext"
 
 const statuses = [
     {value: 'pending', label: 'Pending'},
@@ -64,6 +65,7 @@ function TaskDetails() {
     const {taskId} = useParams()
     const navigate = useNavigate()
     const {workspaces} = useWorkspace()
+    const {user} = useAuth()
 
     const [task, setTask] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -120,6 +122,7 @@ function TaskDetails() {
     }
 
     const workspace = workspaces.find((ws)=> ws._id === task.workspace)
+    const canDelete = !task.workspace || workspace?.owner === user._id || task.createdBy?._id === user._id
     const hint = task.dueDate ? dueHint(task.dueDate, task.status) : null
 
   return (
@@ -142,9 +145,11 @@ function TaskDetails() {
                         <Link to={`/tasks/${task._id}/edit`} className="btn-edit">
                             <Pencil size={16}/> Edit
                         </Link>
-                        <button className="btn-danger" onClick={handleDelete}>
-                            <Trash2 size={16}/> Delete
-                        </button>
+                        {canDelete && (
+                            <button className="btn-danger" onClick={handleDelete}>
+                                <Trash2 size={16}/> Delete
+                            </button>
+                        )}
                     </div>
                 </div>
 

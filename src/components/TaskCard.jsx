@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { Pencil, Trash2 } from "lucide-react";
 import PriorityBadge from "./PriorityBadge";
+import { useAuth } from "../context/AuthContext";
+import { useWorkspace } from "../context/WorkspaceContext";
 
 const statuses = [
     {value: 'pending', label: 'Pending'},
@@ -9,6 +11,9 @@ const statuses = [
 ]
 
 function TaskCard({task, onStatusChange, onDelete}){
+    const {user} = useAuth()
+    const {isOwner} = useWorkspace()
+    const canDelete = !task.workspace || isOwner || task.createdBy?._id === user._id
     const isOverDue = task.dueDate && task.status !== 'completed' && new Date(task.dueDate) < new Date()
 
     return(
@@ -75,13 +80,15 @@ function TaskCard({task, onStatusChange, onDelete}){
                 <Link to={`/tasks/${task._id}/edit`} className="icon-btn" aria-label={`Edit ${task.title}`}>
                     <Pencil size={16}/>
                 </Link>
-                <button
-                    className="icon-btn danger"
-                    aria-label={`Delete ${task.title}`}
-                    onClick={()=>onDelete(task._id)}
-                >
-                    <Trash2 size={16}/>
-                </button>
+                {canDelete && (
+                    <button
+                        className="icon-btn danger"
+                        aria-label={`Delete ${task.title}`}
+                        onClick={()=>onDelete(task._id)}
+                    >
+                        <Trash2 size={16}/>
+                    </button>
+                )}
             </div>
         </div>
     )
