@@ -16,12 +16,49 @@ The interface follows a modern, minimal visual direction with a cream, plum, and
 
 ## Screenshots
 
-### Home Page
+### Landing Page
+![Landing page](screenshots/landing.bmp)
 
+### Register and Login
+![Register page](screenshots/register.bmp)
+![Login page](screenshots/login.bmp)
 
-### Feature Page
+### Dashboard
+![Dashboard](screenshots/dashboard.bmp)
 
-### Other pages
+### Insights
+![Insights](screenshots/insights.bmp)
+
+### Task List
+![Task List](screenshots/tasks.bmp)
+
+### Task Details
+![Task Details](screenshots/details.bmp)
+
+### Create and Edit Task
+![Create Task](screenshots/create.bmp)
+![Edit Task](screenshots/edit.bmp)
+
+### Kanban Board
+![Kanban Board](screenshots/kanban.bmp)
+
+### Calendar View
+![Calendar](screenshots/calendar.bmp)
+
+### Categories
+![Categories](screenshots/categories.bmp)
+
+### Team Members
+![Team](screenshots/team.bmp)
+
+### Dark Mode
+![Dark Mode](screenshots/dark.bmp)
+
+### Mobile View
+![Mobile View](screenshots/mobile.bmp)
+
+### Loading Skeletons
+![Loading Skeletons](screenshots/skeletons.bmp)
 
 
 
