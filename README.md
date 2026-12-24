@@ -10,8 +10,8 @@ The interface follows a modern, minimal visual direction with a cream, plum, and
 
 ## Live Application
 
-- **Frontend:** Deployed frontend
-- **Backend API:** Deployed Backend
+- **Frontend:** [Deployed frontend](https://taskora-7.netlify.app/)
+- **Backend API:** [Deployed Backend](https://taskora-backend-tqt1.onrender.com)
 - **Backend Repository:** [Github](https://github.com/Tuqahmed/taskora-backend/)
 
 ## Screenshots
